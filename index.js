@@ -7,6 +7,7 @@ const PUERTO = 3000;
 
 //Middleware que le dice a Express que vamos a recibir datos en formato JSON
 app.use(express.json());
+app.use(express.static('public'));
 
 let lugares = [
     {
@@ -141,7 +142,7 @@ app.delete('/api/lugares/:id', (req, res) => {
 });
 
 
-//Encendemos el servidor
+//ENCENDER EL SERVIDOR EN EL PUERTO 3000
 app.listen(PUERTO, () => {
     console.log(`Servidor escuchando en http://localhost:${PUERTO}`);
 });

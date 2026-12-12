@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lugares Turísticos · Descubre México</title>
+    <meta name="description"
+        content="Descubre y comparte los mejores lugares turísticos, con reseñas y calificaciones de otros viajeros.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN: se repite en las dos páginas -->
+    <nav class="barra-nav">
+        <a href="/" class="logo">Lugares Turísticos</a>
+        <div class="enlaces-nav">
+            <a href="/" class="activo">Inicio</a>
+            <a href="compartir.html">Compartir lugar</a>
+        </div>
+    </nav>
+
+    <!-- PORTADA (hero): lo primero que ve el visitante -->
+    <header class="portada">
+        <!-- Marcos decorativos de las 4 esquinas. Es la MISMA imagen;
+         CSS la voltea para cada esquina. alt="" porque son solo adorno. -->
+        <img src="img/esquina.svg" class="esquina esquina-sup-izq" alt="">
+        <img src="img/esquina.svg" class="esquina esquina-sup-der" alt="">
+        <img src="img/esquina.svg" class="esquina esquina-inf-izq" alt="">
+        <img src="img/esquina.svg" class="esquina esquina-inf-der" alt="">
+
+        <div class="portada-contenido">
+            <!-- <span> nos deja darle otro color solo a una palabra -->
+            <h1>Descubre los rincones más bonitos de <span class="resaltado">México</span></h1>
+            <p>Reseñas reales de viajeros como tú. Explora, inspírate y comparte tus lugares favoritos.</p>
+            <!-- #lugares es un "ancla": baja a la sección con id="lugares" -->
+            <a href="#lugares" class="boton-portada">Ver lugares →</a>
+        </div>
+    </header>
+
+    <main class="landing">
+
+        <!-- SECCIÓN 1: tarjetas de los lugares (vienen de GET /api/lugares) -->
+        <section id="lugares">
+            <h2>Lugares compartidos</h2>
+            <p class="subtitulo">Lo que la comunidad ha recomendado hasta ahora.</p>
+
+            <div id="galeria-lugares" class="grid-tarjetas">
+                <p class="cargando">Cargando lugares...</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: llamado a la acción (CTA) al final de la página -->
+        <section class="cta">
+            <h2>¿Conoces un lugar increíble?</h2>
+            <p>Compártelo con la comunidad y ayuda a otros viajeros a descubrirlo.</p>
+            <a href="compartir.html" class="boton-cta">Compartir un lugar</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto de Programación Web · Axel Yael Meza Luna</p>
+    </footer>
+
+    <script src="tarjetas.js"></script>
+    <script src="landing.js"></script>
+</body>
+
+</html>

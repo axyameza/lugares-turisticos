@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Codificación: permite acentos y ñ sin que salgan símbolos raros -->
+    <meta charset="UTF-8">
+    <!-- Hace que la página se adapte al ancho del celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compartir un lugar · Lugares Turísticos</title>
+    <!-- Hoja de estilos (la llenamos en la etapa 5) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO: título y descripción del sitio -->
+    <!-- NUEVO: la misma barra de navegación que en la landing -->
+    <nav class="barra-nav">
+        <a href="/" class="logo">Lugares Turísticos</a>
+        <div class="enlaces-nav">
+            <a href="/">Inicio</a>
+            <a href="compartir.html" class="activo">Compartir lugar</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Comparte un lugar</h1>
+        <p>Agrega, edita o elimina los lugares que has visitado.</p>
+    </header>
+
+    <!-- NUEVO: aquí JavaScript muestra mensajes de éxito o error -->
+    <div id="mensaje" role="status" hidden></div>
+
+    <main>
+
+        <!-- SECCIÓN 1: formulario para agregar (y después editar) un lugar -->
+        <section id="seccion-formulario">
+            <h2 id="titulo-formulario">Agregar un lugar</h2>
+
+            <form id="formulario-lugar">
+                <!-- Campo oculto: guardará el id cuando estemos EDITANDO un lugar (etapa 6) -->
+                <input type="hidden" id="lugar-id">
+
+                <label for="nombre">Nombre del lugar</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Malecón de Mazatlán" required>
+
+                <label for="ubicacion">Ubicación</label>
+                <input type="text" id="ubicacion" name="ubicacion" placeholder="Ciudad, Estado" required>
+
+                <label for="descripcion">Reseña</label>
+                <textarea id="descripcion" name="descripcion" rows="4" placeholder="¿Qué te pareció?"
+                    required></textarea>
+
+                <label for="calificacion">Calificación</label>
+                <select id="calificacion" name="calificacion" required>
+                    <option value="">Elige una calificación</option>
+                    <option value="5">5 - Excelente</option>
+                    <option value="4">4 - Muy bueno</option>
+                    <option value="3">3 - Bueno</option>
+                    <option value="2">2 - Regular</option>
+                    <option value="1">1 - Malo</option>
+                </select>
+
+                <label for="imagen">URL de la imagen</label>
+                <input type="url" id="imagen" name="imagen" placeholder="https://..." required>
+
+                <label for="autor">Tu nombre (opcional)</label>
+                <input type="text" id="autor" name="autor" placeholder="Anónimo">
+
+                <button type="submit" id="boton-guardar">Guardar lugar</button>
+                <button type="button" id="boton-cancelar" hidden>Cancelar edición</button>
+            </form>
+        </section>
+
+        <!-- SECCIÓN 2: aquí se mostrarán los lugares que vienen de la API -->
+        <section id="seccion-lugares">
+            <h2>Lugares compartidos</h2>
+
+            <!-- JavaScript (app.js) dibuja aquí una tarjeta por cada lugar de la API -->
+            <div id="lista-lugares" class="grid-tarjetas">
+                <p class="cargando">Cargando lugares...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto de Programación Web · Axel Yael Meza Luna</p>
+    </footer>
+
+    <!-- JavaScript al final para que el HTML ya exista cuando se ejecute -->
+    <!-- tarjetas.js va PRIMERO porque app.js usa sus funciones -->
+    <script src="tarjetas.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
