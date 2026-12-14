@@ -5,6 +5,68 @@
 // tarjeta, cambia en las dos páginas a la vez.
 // =============================================================
 
+// ---------- Favoritos (se guardan en el navegador con localStorage) ----------
+// Guardamos solo los ids, por ejemplo [1, 4, 7].
+function obtenerFavoritos() {
+    try {
+        return JSON.parse(localStorage.getItem('favoritos')) || [];
+    } catch {
+        return [];
+    }
+}
+
+function esFavorito(id) {
+    return obtenerFavoritos().includes(id);
+}
+
+// Agrega el id si no estaba, o lo quita si ya estaba.
+// Regresa true si quedó como favorito.
+function alternarFavorito(id) {
+    let favoritos = obtenerFavoritos();
+    if (favoritos.includes(id)) {
+        favoritos = favoritos.filter(f => f !== id);
+    } else {
+        favoritos.push(id);
+    }
+    try {
+        localStorage.setItem('favoritos', JSON.stringify(favoritos));
+    } catch {
+        // si el navegador no deja guardar, simplemente no se guarda
+    }
+    return favoritos.includes(id);
+}
+
+// Botón de corazón que va encima de la imagen de la tarjeta.
+// alCambiar (opcional): función que se ejecuta después de cambiar el favorito.
+function crearBotonFavorito(lugar, alCambiar) {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'boton-favorito';
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const figura = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    figura.setAttribute('d', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+    svg.appendChild(figura);
+    boton.appendChild(svg);
+
+    function actualizarAspecto(activo) {
+        boton.classList.toggle('activo', activo);
+        boton.setAttribute('aria-pressed', String(activo));
+        boton.setAttribute('aria-label', activo
+            ? `Quitar ${lugar.nombre} de favoritos`
+            : `Agregar ${lugar.nombre} a favoritos`);
+    }
+
+    actualizarAspecto(esFavorito(lugar.id));
+
+    boton.addEventListener('click', () => {
+        actualizarAspecto(alternarFavorito(lugar.id));
+        if (alCambiar) alCambiar();
+    });
+
+    return boton;
+}
 // ---------- 3. Estrellas SVG ----------
 // Una estrella dibujada con un "path" (una figura de puntos).
 // Creamos 5 estrellas: las primeras "calificacion" van llenas y el resto vacías.
@@ -33,7 +95,7 @@ function crearEstrellas(calificacion) {
 // Usamos createElement + textContent en lugar de innerHTML.
 // ¿Por qué? Si un usuario escribe <script> en su reseña, con innerHTML
 // el navegador lo EJECUTARÍA (ataque XSS). textContent lo muestra como texto.
-function crearTarjeta(lugar, conAcciones = false) {
+function crearTarjeta(lugar, conAcciones = false, alCambiarFavorito = null) {
     const tarjeta = document.createElement('article');
     tarjeta.className = 'tarjeta-lugar';
 
@@ -84,7 +146,7 @@ function crearTarjeta(lugar, conAcciones = false) {
         contenido.appendChild(acciones);
     }
 
-    tarjeta.append(imagen, contenido);
+    tarjeta.append(imagen, crearBotonFavorito(lugar, alCambiarFavorito), contenido);
 
     return tarjeta;
 }

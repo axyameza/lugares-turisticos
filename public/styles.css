@@ -504,3 +504,97 @@ html {
 
     /* ...aquí tus otras reglas de escritorio... */
 }
+
+/* =============================================================
+   FAVORITOS
+   ============================================================= */
+
+/* El corazón se posiciona sobre la imagen de la tarjeta */
+.tarjeta-lugar {
+    position: relative;
+}
+
+.boton-favorito {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 44px;             /* tamaño cómodo para tocar en celular */
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.boton-favorito:hover {
+    transform: scale(1.1);
+    background: #fff;
+}
+
+.boton-favorito:focus-visible {
+    outline: 3px solid #1f7a45;
+    outline-offset: 2px;
+}
+
+/* Corazón vacío (no es favorito) */
+.boton-favorito svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: #5f5f5f;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+/* Corazón lleno (sí es favorito) */
+.boton-favorito.activo svg {
+    fill: #d6336c;
+    stroke: #d6336c;
+}
+
+/* Pequeño "latido" al marcarlo */
+.boton-favorito.activo {
+    animation: latido 0.3s ease;
+}
+
+@keyframes latido {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+/* Respeta a quien desactiva las animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+    .boton-favorito,
+    .boton-favorito svg {
+        transition: none;
+    }
+    .boton-favorito.activo {
+        animation: none;
+    }
+}
+
+/* Mensaje cuando no hay favoritos */
+#lista-favoritos .sin-lugares {
+    grid-column: 1 / -1;          /* ocupa todo el ancho del grid */
+    padding: 32px 16px;
+    text-align: center;
+    font-size: 18px;
+}
+
+#lista-favoritos .sin-lugares a {
+    color: #1f7a45;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+#lista-favoritos .sin-lugares a:hover {
+    text-decoration: none;
+}

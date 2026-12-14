@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mis favoritos · Lugares Turísticos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <nav class="barra-nav">
+        <a href="index.html" class="logo">Lugares Turísticos</a>
+        <div class="enlaces-nav">
+            <a href="index.html">Inicio</a>
+            <a href="compartir.html">Compartir lugar</a>
+            <a href="favoritos.html" class="activo">Favoritos</a>
+            <a href="acerca.html">Acerca de nosotros</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Mis favoritos</h1>
+        <p>Los lugares que guardaste para visitar después.</p>
+    </header>
+
+    <main>
+        <section id="seccion-favoritos">
+            <div id="lista-favoritos" class="grid-tarjetas">
+                <p class="cargando">Cargando favoritos...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="tarjetas.js"></script>
+    <script src="favoritos.js"></script>
+</body>
+
+</html>
