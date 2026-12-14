@@ -1,14 +1,16 @@
 
 //Importamos el modulo express
 const express = require('express');
+const path = require('path');
 //Creacion de app que representa el servidor
 const app = express();
-//Seleccion del puerto 3000 para el servidor
-const PUERTO = 3000;
+//Puerto: el que asigne el entorno o 3000 en local
+const PUERTO = process.env.PORT || 3000;
 
 //Middleware que le dice a Express que vamos a recibir datos en formato JSON
 app.use(express.json());
-app.use(express.static('public'));
+//Ruta absoluta a public para que funcione sin importar desde donde se ejecute
+app.use(express.static(path.join(__dirname, 'public')));
 
 let lugares = [
     {
@@ -143,7 +145,13 @@ app.delete('/api/lugares/:id', (req, res) => {
 });
 
 
-//ENCENDER EL SERVIDOR EN EL PUERTO 3000
-app.listen(PUERTO, () => {
-    console.log(`Servidor escuchando en http://localhost:${PUERTO}`);
-});
+//ENCENDER EL SERVIDOR SOLO EN LOCAL (node index.js)
+//En Vercel no se llama a listen: Vercel importa la app y la ejecuta como funcion serverless
+if (require.main === module) {
+    app.listen(PUERTO, () => {
+        console.log(`Servidor escuchando en http://localhost:${PUERTO}`);
+    });
+}
+
+//Exportamos la app para que Vercel la use como funcion serverless
+module.exports = app;
