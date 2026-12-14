@@ -598,3 +598,42 @@ html {
 #lista-favoritos .sin-lugares a:hover {
     text-decoration: none;
 }
+
+
+/* Alinear los botones Editar y Eliminar al fondo de cada tarjeta */
+.grid-tarjetas {
+    align-items: stretch;
+}
+
+.tarjeta-lugar {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-contenido {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-contenido .description {
+    flex-grow: 1;
+}
+
+.tarjeta-acciones {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.tarjeta-acciones button {
+    flex: 1;
+    min-width: 0;
+    width: 50%;
+    margin: 0;
+    padding: 8px 4px;
+    text-align: center;
+}
