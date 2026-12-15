@@ -24,50 +24,7 @@ body {
 }
 
 
-/* Barra de navegación */
-
-.barra-nav {
-    min-height: 64px;
-    padding: 0 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    color: white;
-}
-
-
-.barra-nav .logo {
-    color: white;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 1.1rem;
-    white-space: nowrap;
-}
-
-.enlaces-nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.enlaces-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 22px 0 18px;
-    border-bottom: 3px solid transparent;
-    transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.enlaces-nav a:hover,
-.enlaces-nav a.activo {
-    border-bottom-color: var(--gold);
-}
+/* La barra de navegación usa los estilos de styles.css (igual en todas las páginas) */
 
 /* Portada */
 .pagina-instrucciones {
@@ -354,19 +311,6 @@ body {
 @media (max-width: 900px) {
     .pasos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .barra-nav {
-        padding: 14px 5%;
-    }
-
-    .enlaces-nav {
-        justify-content: flex-start;
-        gap: 16px;
-    }
-
-    .enlaces-nav a {
-        padding: 8px 0;
     }
 }
 
